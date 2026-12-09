@@ -6,16 +6,16 @@ import { IoSettingsSharp } from "react-icons/io5";
 function Home() {
     return (
         <main className="h-screen flex flex-col overflow-hidden">
-            <section className="h-14/15 bg-slate-900 flex flex-col p-3 gap-4">
-                <div className="flex flex-col justify-center items-center hover:bg-[rgb(10,10,10,0.2)] bg-transparent   h-19 w-19 rounded-md transition-colors duration-200 cursor-pointer">
+            <section className="h-14/15 bg-[url('/wallpaper.jpg')] bg-cover flex flex-col p-3 gap-4">
+                <div className="flex flex-col justify-center items-center hover:bg-[rgba(222,217,217,0.2)] bg-transparent   h-19 w-19 rounded-md transition-colors duration-200 cursor-pointer">
                     <button className="text-4xl"><RiComputerFill size={44} className="text-sky-700" /></button>
                     <p className="text-md text-white">This Pc</p>
                 </div>
-                <div className="flex flex-col justify-center items-center hover:bg-[rgb(10,10,10,0.2)] bg-transparent   h-19 w-19 rounded-md transition-colors duration-200 cursor-pointer">
+                <div className="flex flex-col justify-center items-center hover:bg-[rgba(222,217,217,0.2)] bg-transparent   h-19 w-19 rounded-md transition-colors duration-200 cursor-pointer">
                     <button className="text-4xl"><FaChrome size={44} className="text-green-500" /></button>
                     <p className="text-md text-white">Chrome</p>
                 </div>
-                <div className="flex flex-col justify-center items-center hover:bg-[rgb(10,10,10,0.2)] bg-transparent   h-19 w-19 rounded-md transition-colors duration-200 cursor-pointer">
+                <div className="flex flex-col justify-center items-center hover:bg-[rgba(222,217,217,0.2)] bg-transparent   h-19 w-19 rounded-md transition-colors duration-200 cursor-pointer">
                     <button className="text-4xl"><IoSettingsSharp size={44} className="text-gray-500" /></button>
                     <p className="text-md text-white">Settings</p>
                 </div>

@@ -24,8 +24,8 @@ function LockScreen() {
   }
 
   return (
-    <main className="h-screen flex justify-center items-center flex-col gap-5 bg-[url(mortal.jpg)] select-none bg-cover">
-    <div className="h-55 w-55  bg-cover rounded-full"><img src="CJ.jpg" className="h-full w-full object-cover rounded-full" alt="Profile" /></div>
+    <main className="h-screen flex justify-center items-center flex-col gap-5 bg-[url('/mortal.jpg')] select-none bg-cover">
+    <div className="h-55 w-55  bg-cover rounded-full"><img src='/CJ.jpg' className="h-full w-full object-cover rounded-full" /></div>
     
         <h1 className="text-2xl font-bold text-white">CJ Shah</h1>
         <form onSubmit={handleSubmit(onSubmit)} className="flex  gap-4 justify-center items-center">

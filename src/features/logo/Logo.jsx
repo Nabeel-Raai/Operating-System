@@ -1,10 +1,10 @@
-import React, { useEffect } from 'react'
+import { useEffect } from 'react'
 import { useNavigate } from 'react-router'
 
 function Logo() {
   const navigate = useNavigate()
   useEffect(() => {
-    const timer = setTimeout(() => navigate("/lockscreen"), 6000)
+    setTimeout(() => navigate("/lockscreen"), 6000)
   }, [navigate])
   return (
     <main className="h-screen flex justify-center items-center flex-col gap-5 select-none bg-black">
