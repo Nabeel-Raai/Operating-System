@@ -3,6 +3,7 @@ import Power from '../features/power/Power.jsx'
 import LockScreen from '../features/lockscreen/LockScreen.jsx'
 import Logo from '../features/logo/Logo.jsx'
 import Home from '../features/home/Home.jsx'
+import FileExplorer from '../features/home/FileExplorer.jsx'
 
 function AppRoutes() {
   return (
@@ -13,6 +14,7 @@ function AppRoutes() {
         <Route path='/logo' element={<Logo/>} />
         <Route path='/lockscreen' element={<LockScreen/>} />
         <Route path='/home' element={<Home/>} />
+        <Route path='/file-explorer' element={<FileExplorer/>} />
       </Routes>
     </BrowserRouter>
   )

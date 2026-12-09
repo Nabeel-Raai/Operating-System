@@ -8,7 +8,7 @@ function Logo() {
   }, [navigate])
   return (
     <main className="h-screen flex justify-center items-center flex-col gap-5 select-none bg-black">
-      <div className="h-44 w-160 bg-red-900 mb-30 text-9xl text-white flex justify-center items-center pb-6 font-bold">Lenovo</div>
+      <div className="h-50 w-150 bg-red-900 mb-30 text-9xl text-white flex justify-center items-center pb-6 font-bold">Lenovo</div>
       <div className="logo-loader" />
     </main>
   )
