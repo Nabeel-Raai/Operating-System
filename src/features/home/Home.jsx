@@ -5,7 +5,7 @@ import { IoSettingsSharp } from "react-icons/io5";
 
 function Home() {
     return (
-        <main className="h-screen flex flex-col overflow-hidden">
+        <main className="h-screen flex flex-col overflow-hidden">git commit -m "Initial commit"
             <section className="h-14/15 bg-slate-900 flex flex-col p-3 gap-4">
                 <div className="flex flex-col justify-center items-center hover:bg-[rgb(10,10,10,0.2)] bg-transparent   h-19 w-19 rounded-md transition-colors duration-200 cursor-pointer">
                     <button className="text-4xl"><RiComputerFill size={44} className="text-sky-700" /></button>
