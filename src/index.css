@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+.logo-loader {
+  width: 44px;
+  height: 44px;
+  border: 2px solid rgb(255 255 255 / 25%);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: logo-loader-spin 1.5s linear infinite;
+}
+
+.lock-spinner {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border: 2px solid rgb(255 255 255 / 20%);
+  border-top-color: #67e8f9;
+  border-right-color: #67e8f9;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgb(103 232 249 / 30%);
+  animation: lock-spinner-spin 0.75s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+@keyframes lock-spinner-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes logo-loader-spin {
+  to { transform: rotate(360deg); }
+}
+
