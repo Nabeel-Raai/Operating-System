@@ -8,6 +8,7 @@ import { FaBatteryFull } from "react-icons/fa6";
 import { useState } from "react";
 import Windows from "./Windows";
 import { useNavigate } from "react-router";
+import { IoLogoMicrosoft } from "react-icons/io5";
 
 function Nav() {
    const navigate = useNavigate();
@@ -36,11 +37,11 @@ function Nav() {
                 
         <div className="flex justify-center items-center gap-2 mr-26 ">
             {isWindowOpen && <Windows />}
-            <button className={styleBtn} onClick={handleWindowClick}><FaWindows size={30} className="text-sky-500 transition duration-200 group-hover:text-cyan-300 group-hover:drop-shadow-[0_0_8px_rgba(34,211,238,0.9)]" /></button>
+            <button className={styleBtn} onClick={handleWindowClick}><IoLogoMicrosoft size={30} className="text-sky-500 transition duration-200 group-hover:text-cyan-300 group-hover:drop-shadow-[0_0_8px_rgba(34,211,238,0.9)]" /></button>
             <input  className="bg-transparent border border-gray-300 w-55 rounded-xl h-8 placeholder: p-3 placeholder:text-white text-white" placeholder=" Search" />
             <button className={styleBtn} onClick={() => navigate("/file-explorer")}><GoFileDirectoryFill size={28} className="text-yellow-500" /></button>
-            <button className={styleBtn}><SiGooglechrome size={28} className="text-sky-500" /></button>
-            <button className={styleBtn}><IoSettingsSharp size={28} className="text-gray-400" /></button>
+            <button className={styleBtn} onClick={() => window.open("https://www.google.com", "_blank", "noopener,noreferrer")} aria-label="Open Google in a new tab"><SiGooglechrome size={28} className="text-sky-500" /></button>
+            <button className={styleBtn} onClick={() => navigate("/settings")}><IoSettingsSharp size={28} className="text-gray-400" /></button>
         </div>
 
 

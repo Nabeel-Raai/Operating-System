@@ -57,7 +57,10 @@ function Windows() {
             <h2 className="mb-5 text-base font-semibold">Pinned</h2>
             <div className="grid grid-cols-3 gap-x-2 gap-y-3 sm:grid-cols-4 md:grid-cols-6">
               {filteredApps.map(({ name, icon: Icon, color }) => (
-                <button className="flex min-h-[5.5rem] flex-col items-center justify-start gap-2 rounded-lg px-1 py-2 text-center transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-sky-400" type="button">
+                <button onClick={() => {
+                  if (name === "Calculator") window.location.assign("/Calculator/index.html");
+                  if (name === "Microsoft Edge") window.open("microsoft-edge:https://www.bing.com", "_blank");
+                }} className="flex min-h-[5.5rem] flex-col items-center justify-start gap-2 rounded-lg px-1 py-2 text-center transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-sky-400" type="button">
                   <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/[0.06]"><Icon className={`text-[1.65rem] ${color}`} /></span>
                   <span className="line-clamp-2 text-xs leading-4">{name}</span>
                 </button>
