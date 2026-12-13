@@ -13,7 +13,6 @@ function FileExplorer() {
   const [historyIndex, setHistoryIndex] = useState(0);
 
   const openSection = (nextSection) => {
-    if (section === nextSection) return;
     const nextHistory = [...history.slice(0, historyIndex + 1), nextSection];
     setHistory(nextHistory);
     setHistoryIndex(nextHistory.length - 1);

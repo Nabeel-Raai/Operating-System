@@ -1,7 +1,23 @@
+import { useRef, useState } from 'react'
 import { FaChevronDown, FaLock } from 'react-icons/fa'
 import { FaChrome, FaComputer, FaFileLines, FaFloppyDisk, FaFolderOpen, FaImage, FaMusic, FaRegFloppyDisk, FaVideo } from 'react-icons/fa6'
 
-function ArticleFileExplorer({ section = 'drives' ,onSelectSection}) {
+function ArticleFileExplorer({ section = 'drives', onSelectSection }) {
+  const [selectedImage, setSelectedImage] = useState(null)
+  const [maximized, setMaximized] = useState(true)
+  const [minimized, setMinimized] = useState(false)
+  const [musicPlayerOpen, setMusicPlayerOpen] = useState(false)
+  const [musicPlayerMaximized, setMusicPlayerMaximized] = useState(true)
+  const [musicPlayerMinimized, setMusicPlayerMinimized] = useState(false)
+  const musicRef = useRef(null)
+
+  const stopMusic = () => {
+    if (musicRef.current) {
+      musicRef.current.pause()
+      musicRef.current.currentTime = 0
+    }
+  }
+
   if (section == 'home') {
     return (
       <article className="h-full min-w-0 flex-1 overflow-auto bg-[#191919] text-white p-4">
@@ -16,7 +32,7 @@ function ArticleFileExplorer({ section = 'drives' ,onSelectSection}) {
 
         <div className="flex flex-wrap gap-3 px-4 py-2">
           {['Desktop', 'Downloads', 'Documents', 'Pictures', 'Music', 'Videos'].map((item) => (
-              <button className="w-40 rounded-md border border-white/10 bg-white/5 p-4 text-left transition-colors hover:bg-white/10">{item}</button>
+            <button className="w-40 rounded-md border border-white/10 bg-white/5 p-4 text-left transition-colors hover:bg-white/10">{item}</button>
           ))}
         </div>
 
@@ -24,24 +40,41 @@ function ArticleFileExplorer({ section = 'drives' ,onSelectSection}) {
         <div className="px-4 py-2 text-sm text-[#bdbdbd]">No recent files</div>
       </article>
     )
-}
+  }
   else if (section == 'gallery') {
+    const images = [
+      { name: 'CJ.jpg', src: '/CJ.jpg' },
+      { name: 'mortal.jpg', src: '/mortal.jpg' },
+      { name: 'wall.jpg', src: '/wall.jpg' },
+      { name: 'wallpaper.jpg', src: '/wallpaper.jpg' },
+    ]
+
     return (
-      <article className="h-full min-w-0 flex-1 overflow-auto bg-[#191919] p-4 text-white">
-        <h2 className="mb-4 flex h-9 items-center gap-2 rounded-md px-1 text-[17px] font-normal">Gallery</h2>
-        <div className="grid grid-cols-2 gap-4 px-2 sm:grid-cols-3 lg:grid-cols-4">
-          {[
-            { name: 'CJ.jpg', src: '/CJ.jpg' },
-            { name: 'mortal.jpg', src: '/mortal.jpg' },
-            { name: 'wall.jpg', src: '/wall.jpg' },
-            { name: 'wallpaper.jpg', src: '/wallpaper.jpg' },].map((image) => (
-            <figure  className="overflow-hidden rounded-md border border-white/10 bg-white/5">
-              <img src={image.src}  className="h-36 w-full object-cover" />
-              <figcaption className="truncate px-3 py-2 text-sm">{image.name}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </article>
+      <>
+        <article className="h-full min-w-0 flex-1 overflow-auto bg-[#191919] p-4 text-white">
+          <h2 className="mb-4 flex h-9 items-center gap-2 rounded-md px-1 text-[17px] font-normal">Gallery</h2>
+          <div className="grid grid-cols-2 gap-4 px-2 sm:grid-cols-3 lg:grid-cols-4">
+            {images.map((image) => (
+              <button onClick={() => { setSelectedImage(image); setMaximized(true); setMinimized(false) }} className="overflow-hidden rounded-md border border-white/10 bg-white/5 text-left hover:bg-white/10">
+                <img src={image.src} className="h-36 w-full object-cover" />
+                <span className="block truncate px-3 py-2 text-sm">{image.name}</span>
+              </button>
+            ))}
+          </div>
+        </article>
+        {selectedImage && (
+          <div className={`fixed z-[60] bg-[#191919] text-white ${minimized ? 'bottom-4 right-4 rounded-lg' : maximized ? 'inset-0 h-screen w-screen' : 'inset-10 rounded-lg'}`}>
+            <nav className="flex h-12 items-center justify-between bg-[#252525] px-4">
+              <span>{selectedImage.name}</span>
+              <div className="flex h-full">
+                <button type="button" onClick={() => setMinimized(true)} className="w-10 hover:bg-white/10">−</button>
+                <button type="button" onClick={() => { setMinimized(false); setMaximized(!maximized) }} className="w-12 hover:bg-white/10">□</button>
+                <button type="button" onClick={() => setSelectedImage(null)} className="w-12 hover:bg-red-600">×</button>
+              </div>
+            </nav>
+            {minimized ? <button onClick={() => setMinimized(false)} className="p-12"></button> : <img src={selectedImage.src} className="h-[calc(100%-3rem)] w-full object-contain p-4" />}</div>
+        )}
+      </>
     )
   }
   else if (section == 'personal') {
@@ -51,7 +84,7 @@ function ArticleFileExplorer({ section = 'drives' ,onSelectSection}) {
 
         <div className="mb-5 flex flex-wrap gap-3">
           {['Personal', 'Projects', 'Shared'].map((folder) => (
-            <div  className="flex min-w-40 items-center gap-3 rounded-md border border-white/10 bg-white/5 p-3"><FaFolderOpen className="text-2xl text-yellow-400" /><span>{folder}</span></div>
+            <div className="flex min-w-40 items-center gap-3 rounded-md border border-white/10 bg-white/5 p-3"><FaFolderOpen className="text-2xl text-yellow-400" /><span>{folder}</span></div>
           ))}
         </div>
 
@@ -86,7 +119,7 @@ function ArticleFileExplorer({ section = 'drives' ,onSelectSection}) {
         <h2 className="mb-4 flex h-9 items-center gap-2 rounded-md px-1 text-[17px] font-normal">Desktop</h2>
         <div className="flex flex-wrap gap-3">
           {['Final Project', 'README.md', 'wallpaper.jpg', 'Recycle Bin'].map((item) => (
-            <div  className="flex min-w-44 items-center gap-3 rounded-md border border-white/10 bg-white/5 p-3">
+            <div className="flex min-w-44 items-center gap-3 rounded-md border border-white/10 bg-white/5 p-3">
               {item === 'Final Project' || item === 'Recycle Bin' ? <FaFolderOpen className="text-2xl text-yellow-400" /> : <FaFileLines className="text-xl text-sky-300" />}<span>{item}</span>
             </div>
           ))}
@@ -131,22 +164,33 @@ function ArticleFileExplorer({ section = 'drives' ,onSelectSection}) {
   }
   else if (section == 'music') {
     return (
-      <article className="h-full min-w-0 flex-1 overflow-auto bg-[#191919] p-4 text-white">
-        <h2 className="mb-4 flex h-9 items-center gap-2 rounded-md px-1 text-[17px] font-normal">Music</h2>
-        <div className="flex flex-wrap gap-3">
-          {['Playlists', 'Soundtracks'].map((folder) => (
-            <div key={folder} className="flex min-w-40 items-center gap-3 rounded-md border border-white/10 bg-white/5 p-3">
-              <FaFolderOpen className="text-2xl text-yellow-400" /><span>{folder}</span></div>
-          ))}
-        </div>
-
-        <div className="mt-4 flex flex-col">
-          {['Morning mix.mp3', 'City lights.mp3', 'Favorites.mp3', 'Grove Street theme.mp3'].map((song) => (
-            <div key={song} className="flex items-center gap-3 rounded-md px-3 py-2 hover:bg-white/10"><FaMusic className="text-xl text-pink-400" /><span>{song}</span></div>
-          ))}
-        </div>
-
-      </article>
+      <>
+        <article className="h-full min-w-0 flex-1 overflow-auto bg-[#191919] p-4 text-white">
+          <h2 className="mb-4 flex h-9 items-center gap-2 rounded-md px-1 text-[17px] font-normal">Music</h2>
+          <button onClick={() => { setMusicPlayerOpen(true); setMusicPlayerMaximized(true); setMusicPlayerMinimized(false) }} className="flex items-center gap-3 rounded-md border border-white/10 bg-white/5 p-3 text-left hover:bg-white/10">
+            <FaMusic className="text-xl text-pink-400" />
+            <span>first.m4a</span>
+          </button>
+        </article>
+        {musicPlayerOpen && (
+          <div className={`fixed z-[60] flex flex-col bg-[#191919] text-white ${musicPlayerMinimized ? 'bottom-4 right-4 w-80 rounded-lg border border-white/20 shadow-2xl' : musicPlayerMaximized ? 'inset-0 h-screen w-screen' : 'left-1/2 top-1/2 h-[80vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 rounded-lg border border-white/20 shadow-2xl'}`}>
+            <nav className="flex h-12 shrink-0 items-center justify-between bg-[#252525] px-4">
+              <span>Music Player - first.m4a</span>
+              <div className="flex h-full">
+                <button type="button" onClick={() => setMusicPlayerMinimized(true)} className="w-12 hover:bg-white/10">−</button>
+                <button type="button" onClick={() => { setMusicPlayerMinimized(false); setMusicPlayerMaximized(!musicPlayerMaximized) }} className="w-12 hover:bg-white/10">□</button>
+                <button type="button" onClick={() => { stopMusic(); setMusicPlayerOpen(false) }} className="w-12 hover:bg-red-600">×</button>
+              </div>
+            </nav>
+            <section className={musicPlayerMinimized ? 'hidden' : 'flex flex-1 flex-col items-center justify-center gap-6 p-8'}>
+              <FaMusic className="text-6xl text-pink-400" />
+              <h2 className="text-xl">first.m4a</h2>
+              <audio ref={musicRef} controls autoPlay src="/first.m4a" className="w-full max-w-xl" />
+              
+            </section>
+          </div>
+        )}
+      </>
     )
   }
   else if (section == 'video') {
@@ -280,39 +324,39 @@ function ArticleFileExplorer({ section = 'drives' ,onSelectSection}) {
 
   return (
     <article className="h-full min-w-0 flex-1 overflow-auto bg-[#191919] text-white p-4">
-                <h2 className="flex h-9 items-center gap-2 hover:bg-[#4b4b4b] rounded-md transition-all duration-150 px-1 text-[17px] font-normal"><FaChevronDown className="text-[13px] text-[#dedede]" />Devices and drives</h2>
-                    <div className="flex flex-wrap gap-5 px-4 py-2">
-                        <button className="flex w-[360px] transition-all duration-150 max-w-full items-center gap-2 rounded-sm p-1 text-left hover:bg-white/10"  onClick={() => onSelectSection('local-disk')}>
-                            <span className="relative flex h-[54px] w-[68px] shrink-0 items-center justify-center">
-                                <FaFloppyDisk className="text-[48px] text-[#b8c5cc]" />
-                                <span className="absolute bottom-0 left-0 rounded-sm bg-[#1688d4] px-0.5 text-[14px] font-bold leading-4 text-white">▦</span>
-                                <FaLock className="absolute right-0 top-0 text-[27px] text-[#c5d0d5] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]" />
-                            </span>
-                            <span className="min-w-0 flex-1">
-                                <span className="mb-1 block truncate text-[17px] leading-5">Local Disk (C:)</span>
-                                <span className="block h-[23px] w-full border border-[#d6d6d6] bg-[#e6e6e6]">
-                                    <span className="block h-full w-[55%] bg-[#087bd1]" />
-                                </span>
-                                <span className="mt-1 block text-[16px] leading-5">125 GB free of 280 GB</span>
-                            </span>
-                        </button>
+      <h2 className="flex h-9 items-center gap-2 hover:bg-[#4b4b4b] rounded-md transition-all duration-150 px-1 text-[17px] font-normal"><FaChevronDown className="text-[13px] text-[#dedede]" />Devices and drives</h2>
+      <div className="flex flex-wrap gap-5 px-4 py-2">
+        <button className="flex w-[360px] transition-all duration-150 max-w-full items-center gap-2 rounded-sm p-1 text-left hover:bg-white/10" onClick={() => onSelectSection('local-disk')}>
+          <span className="relative flex h-[54px] w-[68px] shrink-0 items-center justify-center">
+            <FaFloppyDisk className="text-[48px] text-[#b8c5cc]" />
+            <span className="absolute bottom-0 left-0 rounded-sm bg-[#1688d4] px-0.5 text-[14px] font-bold leading-4 text-white">▦</span>
+            <FaLock className="absolute right-0 top-0 text-[27px] text-[#c5d0d5] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="mb-1 block truncate text-[17px] leading-5">Local Disk (C:)</span>
+            <span className="block h-[23px] w-full border border-[#d6d6d6] bg-[#e6e6e6]">
+              <span className="block h-full w-[55%] bg-[#087bd1]" />
+            </span>
+            <span className="mt-1 block text-[16px] leading-5">125 GB free of 280 GB</span>
+          </span>
+        </button>
 
-                        <button className="flex w-[360px] max-w-full items-center gap-2 rounded-sm p-1 text-left hover:bg-white/10 transition-all duration-150" onClick={() => onSelectSection('new-volume')}>
-                            <span className="relative flex h-[54px] w-[68px] shrink-0 items-center justify-center">
-                                <FaRegFloppyDisk className="text-[48px] text-[#b8c5cc]" />
-                                <FaLock className="absolute right-0 top-0 text-[27px] text-[#c5d0d5] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]" />
-                            </span>
-                            <span className="min-w-0 flex-1">
-                                <span className="mb-1 block truncate text-[17px] leading-5">New Volume (D:)</span>
-                                <span className="block h-[23px] w-full border border-[#d6d6d6] bg-[#e6e6e6]">
-                                    <span className="block h-full w-[33%] bg-[#087bd1]" />
-                                </span>
-                                <span className="mt-1 block text-[16px] leading-5">130 GB free of 195 GB</span>
-                            </span>
-                        </button>
-                    </div>
-            </article>    
-)
+        <button className="flex w-[360px] max-w-full items-center gap-2 rounded-sm p-1 text-left hover:bg-white/10 transition-all duration-150" onClick={() => onSelectSection('new-volume')}>
+          <span className="relative flex h-[54px] w-[68px] shrink-0 items-center justify-center">
+            <FaRegFloppyDisk className="text-[48px] text-[#b8c5cc]" />
+            <FaLock className="absolute right-0 top-0 text-[27px] text-[#c5d0d5] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="mb-1 block truncate text-[17px] leading-5">New Volume (D:)</span>
+            <span className="block h-[23px] w-full border border-[#d6d6d6] bg-[#e6e6e6]">
+              <span className="block h-full w-[33%] bg-[#087bd1]" />
+            </span>
+            <span className="mt-1 block text-[16px] leading-5">130 GB free of 195 GB</span>
+          </span>
+        </button>
+      </div>
+    </article>
+  )
 }
 
 export default ArticleFileExplorer
