@@ -2,13 +2,20 @@ import { useRef, useState } from 'react'
 import { FaChevronDown, FaLock } from 'react-icons/fa'
 import { FaChrome, FaComputer, FaFileLines, FaFloppyDisk, FaFolderOpen, FaImage, FaMusic, FaRegFloppyDisk, FaVideo } from 'react-icons/fa6'
 
+const songs = [
+  { title: 'Candy Shop', file: 'Candy-Shop.mp3', src: '/Candy-Shop.mp3' },
+  { title: 'GTA-SA', file: 'GTA-Sa.aac', src: '/GTA-Sa.aac' },
+]
+
 function ArticleFileExplorer({ section = 'drives', onSelectSection }) {
   const [selectedImage, setSelectedImage] = useState(null)
+  const [selectedVideo, setSelectedVideo] = useState(null)
   const [maximized, setMaximized] = useState(true)
   const [minimized, setMinimized] = useState(false)
   const [musicPlayerOpen, setMusicPlayerOpen] = useState(false)
   const [musicPlayerMaximized, setMusicPlayerMaximized] = useState(true)
   const [musicPlayerMinimized, setMusicPlayerMinimized] = useState(false)
+  const [selectedSong, setSelectedSong] = useState(songs[0])
   const musicRef = useRef(null)
 
   const stopMusic = () => {
@@ -133,7 +140,7 @@ function ArticleFileExplorer({ section = 'drives', onSelectSection }) {
         <h2 className="mb-4 flex h-9 items-center gap-2 rounded-md px-1 text-[17px] font-normal">Downloads</h2>
         <div className="flex flex-col">
           {['project.zip', 'setup.exe', 'notes.pdf', 'wallpaper.jpg'].map((file) => (
-            <div key={file} className="flex items-center gap-3 rounded-md px-3 py-2 hover:bg-white/10">
+            <div  className="flex items-center gap-3 rounded-md px-3 py-2 hover:bg-white/10">
               <FaFileLines className="text-xl text-sky-300" />
               <span>{file}</span>
             </div>
@@ -167,25 +174,29 @@ function ArticleFileExplorer({ section = 'drives', onSelectSection }) {
       <>
         <article className="h-full min-w-0 flex-1 overflow-auto bg-[#191919] p-4 text-white">
           <h2 className="mb-4 flex h-9 items-center gap-2 rounded-md px-1 text-[17px] font-normal">Music</h2>
-          <button onClick={() => { setMusicPlayerOpen(true); setMusicPlayerMaximized(true); setMusicPlayerMinimized(false) }} className="flex items-center gap-3 rounded-md border border-white/10 bg-white/5 p-3 text-left hover:bg-white/10">
-            <FaMusic className="text-xl text-pink-400" />
-            <span>first.m4a</span>
-          </button>
+          <div className="flex flex-wrap gap-3">
+            {songs.map((song) => (
+              <button onClick={() => { setSelectedSong(song); setMusicPlayerOpen(true); setMusicPlayerMaximized(true); setMusicPlayerMinimized(false) }} className="flex h-40 w-35 flex-col items-center justify-center gap-3 rounded-md border border-white/10 bg-white/5 p-3 text-left hover:bg-white/10">
+                <FaMusic className="text-xl text-pink-400" size={60} />
+                <span className="text-xl font-bold">{song.title}</span>
+              </button>
+            ))}
+          </div>
         </article>
         {musicPlayerOpen && (
           <div className={`fixed z-[60] flex flex-col bg-[#191919] text-white ${musicPlayerMinimized ? 'bottom-4 right-4 w-80 rounded-lg border border-white/20 shadow-2xl' : musicPlayerMaximized ? 'inset-0 h-screen w-screen' : 'left-1/2 top-1/2 h-[80vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 rounded-lg border border-white/20 shadow-2xl'}`}>
             <nav className="flex h-12 shrink-0 items-center justify-between bg-[#252525] px-4">
-              <span>Music Player - first.m4a</span>
+              <span>Music Player - {selectedSong.file}</span>
               <div className="flex h-full">
-                <button type="button" onClick={() => setMusicPlayerMinimized(true)} className="w-12 hover:bg-white/10">−</button>
-                <button type="button" onClick={() => { setMusicPlayerMinimized(false); setMusicPlayerMaximized(!musicPlayerMaximized) }} className="w-12 hover:bg-white/10">□</button>
-                <button type="button" onClick={() => { stopMusic(); setMusicPlayerOpen(false) }} className="w-12 hover:bg-red-600">×</button>
+                <button onClick={() => setMusicPlayerMinimized(true)} className="w-12 hover:bg-white/10">−</button>
+                <button onClick={() => { setMusicPlayerMinimized(false); setMusicPlayerMaximized(!musicPlayerMaximized) }} className="w-12 hover:bg-white/10">□</button>
+                <button onClick={() => { stopMusic(); setMusicPlayerOpen(false) }} className="w-12 hover:bg-red-600">×</button>
               </div>
             </nav>
             <section className={musicPlayerMinimized ? 'hidden' : 'flex flex-1 flex-col items-center justify-center gap-6 p-8'}>
               <FaMusic className="text-6xl text-pink-400" />
-              <h2 className="text-xl">first.m4a</h2>
-              <audio ref={musicRef} controls autoPlay src="/first.m4a" className="w-full max-w-xl" />
+              <h2 className="text-xl">{selectedSong.title}</h2>
+              <audio ref={musicRef} controls autoPlay src={selectedSong.src} className="w-full max-w-xl" />
               
             </section>
           </div>
@@ -194,20 +205,36 @@ function ArticleFileExplorer({ section = 'drives', onSelectSection }) {
     )
   }
   else if (section == 'video') {
-    return (
-      <article className="h-full min-w-0 flex-1 overflow-auto bg-[#191919] p-4 text-white">
-        <h2 className="mb-4 flex h-9 items-center gap-2 rounded-md px-1 text-[17px] font-normal">Videos</h2>
-        <div className="flex flex-wrap gap-3">
-          {['Captures', 'Movies'].map((folder) => (
-            <div key={folder} className="flex min-w-40 items-center gap-3 rounded-md border border-white/10 bg-white/5 p-3"><FaFolderOpen className="text-2xl text-yellow-400" /><span>{folder}</span></div>
-          ))}
-        </div>
+    const videos = [
+      { name: 'Rocky III', file: 'Rocky.3.1080p_Iran-Film.mkv', src: '/Rocky.3.1080p_Iran-Film.mkv' },
+    ]
 
-        <div className="mt-4 flex flex-col">
-          {['Project demo.mp4', 'Weekend clip.mp4', 'Grove Street tour.mp4'].map((video) => (
-            <div key={video} className="flex items-center gap-3 rounded-md px-3 py-2 hover:bg-white/10"><FaVideo className="text-xl text-purple-400" /><span>{video}</span></div>))}
-        </div>
-      </article>
+    return (
+      <>
+        <article className="h-full min-w-0 flex-1 overflow-auto bg-[#191919] p-4 text-white">
+          <h2 className="mb-4 flex h-9 items-center gap-2 rounded-md px-1 text-[17px] font-normal">Videos</h2>
+          <div className="flex flex-wrap gap-3">
+            {videos.map((video) => (
+              <button key={video.file} type="button" onClick={() => video.src && setSelectedVideo(video)} className="flex h-40 w-35 flex-col items-center justify-center gap-3 rounded-md border border-white/10 bg-white/5 p-3 text-left transition-colors hover:bg-white/10">
+                <FaVideo className="text-purple-400" size={60} /><span className="text-xl font-bold">{video.name}</span>
+              </button>
+            ))}
+          </div>
+        </article>
+        {selectedVideo && (
+          <div className="fixed inset-0 z-[60] flex flex-col bg-[#191919] text-white">
+            <nav className="flex h-12 shrink-0 items-center justify-between bg-[#252525] px-4">
+              <span>{selectedVideo.name}</span>
+              <button type="button" onClick={() => setSelectedVideo(null)} aria-label="Close video player" className="h-full w-12 hover:bg-red-600">×</button>
+            </nav>
+            <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3 p-4">
+              <video key={selectedVideo.src} controls autoPlay playsInline className="max-h-full max-w-full" src={selectedVideo.src}>
+                Your browser cannot play this video format. <a href={selectedVideo.src} className="underline">Open the video file</a>.
+              </video>
+            </div>
+          </div>
+        )}
+      </>
     )
   }
 
