@@ -15,6 +15,25 @@ body {
     overflow: hidden;
 }
 
+.home-link {
+    position: fixed;
+    top: 1.25rem;
+    left: 1.25rem;
+    z-index: 20;
+    padding: 0.65rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0.75rem;
+    background-color: rgba(8, 3, 32, 0.8);
+    color: white;
+    font: 600 1rem sans-serif;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.home-link:hover {
+    background-color: rgba(48, 62, 150, 0.9);
+}
+
 main {
     width: 9cm;
     height: 13cm;

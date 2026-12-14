@@ -205,20 +205,17 @@ function ArticleFileExplorer({ section = 'drives', onSelectSection }) {
     )
   }
   else if (section == 'video') {
-    const videos = [
-      { name: 'Rocky III', file: 'Rocky.3.1080p_Iran-Film.mkv', src: '/Rocky.3.1080p_Iran-Film.mkv' },
-    ]
+    const video = { name: 'Rocky III', file: 'Rocky.3.1080p_Iran-Film.mkv', src: '/Rocky.3.1080p_Iran-Film.mkv' }
 
     return (
       <>
         <article className="h-full min-w-0 flex-1 overflow-auto bg-[#191919] p-4 text-white">
           <h2 className="mb-4 flex h-9 items-center gap-2 rounded-md px-1 text-[17px] font-normal">Videos</h2>
           <div className="flex flex-wrap gap-3">
-            {videos.map((video) => (
-              <button key={video.file} type="button" onClick={() => video.src && setSelectedVideo(video)} className="flex h-40 w-35 flex-col items-center justify-center gap-3 rounded-md border border-white/10 bg-white/5 p-3 text-left transition-colors hover:bg-white/10">
-                <FaVideo className="text-purple-400" size={60} /><span className="text-xl font-bold">{video.name}</span>
-              </button>
-            ))}
+            <button type="button" onClick={() => setSelectedVideo(video)} className="flex h-40 w-35 flex-col items-center justify-center gap-3 rounded-md border border-white/10 bg-white/5 p-3 text-left transition-colors hover:bg-white/10">
+              <FaVideo className="text-purple-400" size={60} />
+              <span className="text-xl font-bold">{video.name}</span>
+            </button>
           </div>
         </article>
         {selectedVideo && (
@@ -227,10 +224,8 @@ function ArticleFileExplorer({ section = 'drives', onSelectSection }) {
               <span>{selectedVideo.name}</span>
               <button type="button" onClick={() => setSelectedVideo(null)} aria-label="Close video player" className="h-full w-12 hover:bg-red-600">×</button>
             </nav>
-            <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3 p-4">
-              <video key={selectedVideo.src} controls autoPlay playsInline className="max-h-full max-w-full" src={selectedVideo.src}>
-                Your browser cannot play this video format. <a href={selectedVideo.src} className="underline">Open the video file</a>.
-              </video>
+            <div className="flex min-h-0 flex-1 items-center justify-center p-4">
+              <video key={selectedVideo.src} controls autoPlay playsInline className="max-h-full max-w-full" src={selectedVideo.src} />
             </div>
           </div>
         )}
