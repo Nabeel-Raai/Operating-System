@@ -9,14 +9,12 @@ import { useNavigate } from 'react-router'
 
 function AsideFileExplorer({ onSelectSection }) {
 
-
-
     return (
         <aside className="h-full w-2/12 bg-[rgb(32,32,32)] border-r-3 border-[rgb(50,50,50)]  overflow-auto">
             <div className="flex flex-col gap-1 mt-2 border-b-3 border-[rgb(66,66,66)] pb-2">
                 <button onClick={() => onSelectSection('home')} className="h-10 w-full flex pl-10 items-center gap-2 rounded-sm text-md hover:bg-[#6c6565] transition-colors duration-150 text-white" ><FaHome size={23} className="mr-2 text-[rgba(175,6,6,0.95)]" /><span>Home</span></button>
                 <button onClick={() => onSelectSection('gallery')} className="h-10 w-full flex pl-10 items-center gap-2 rounded-sm text-md hover:bg-[#6c6565] transition-colors duration-150 text-white" ><GrGallery size={23} className="mr-2 text-sky-500" /><span>Gallery</span></button>
-                <button className="h-10 w-full flex pl-10 items-center gap-2 rounded-sm text-md hover:bg-[#6c6565] transition-colors duration-150 text-white" onClick={() => onSelectSection('personal')}><FaCloud size={23} className="mr-2 text-sky-500" /><span>CJ - Personal</span></button>
+                <button onClick={() => onSelectSection('personal')}className="h-10 w-full flex pl-10 items-center gap-2 rounded-sm text-md hover:bg-[#6c6565] transition-colors duration-150 text-white"><FaCloud size={23} className="mr-2 text-sky-500" /><span>CJ - Personal</span></button>
             </div>
             <div className="flex flex-col gap-1 mt-2 border-b-3 border-[rgb(66,66,66)] pb-2">
                 <button className="h-10 w-full flex pl-10 items-center gap-2 rounded-sm text-md hover:bg-[#6c6565] transition-colors duration-150 text-white" onClick={() => onSelectSection('desktop')}><MdDesktopMac size={23} className="mr-2 text-sky-500" /><span>Desktop</span></button>

@@ -15,6 +15,7 @@ function LockScreen() {
     if (data.password === "ahmadwalisharify") {
       setTimeout(() => navigate("/home"), 5000)
     }
+    
     else {
       setTimeout(() => {
         setIsLoading(false)

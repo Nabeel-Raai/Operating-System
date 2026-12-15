@@ -30,8 +30,7 @@ const settingsData = [
     title: 'Personalization',
     description: 'Change how your desktop and Windows look.',
     settings: [
-      { title: 'Background', description: 'Choose a desktop background' },
-      { title: 'Colors', description: 'Set accent colors and appearance' },
+      { title: 'Colors', description: 'Set accent colors and appearance'},
       { title: 'Themes', description: 'Choose a theme for your desktop' },
     ],
   },

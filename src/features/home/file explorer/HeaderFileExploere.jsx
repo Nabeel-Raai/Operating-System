@@ -5,7 +5,7 @@ import { FaArrowLeft,  FaArrowRight, FaArrowUp, FaAngleRight } from "react-icons
 import { FaCirclePlus, FaScissors, FaCopy, FaClipboard, FaShareNodes, FaTrashCan, FaArrowDownWideShort, FaChevronDown, FaBars, FaTableColumns } from "react-icons/fa6";
 
 
-function HeaderFileExplorer({ isMaximized, onToggleMaximize, canGoBack, canGoForward, onBack, onForward }) {
+function HeaderFileExplorer({ isMaximized, onToggleMaximize, onBack, onForward }) {
     const navigate = useNavigate();
 
   return (
@@ -17,8 +17,8 @@ function HeaderFileExplorer({ isMaximized, onToggleMaximize, canGoBack, canGoFor
             </nav>
             <div className="h-[7%] bg-[rgb(68,66,66)] text-white p-4 flex justify-between items-center">
                 <div className="flex gap-2">
-                    <button disabled={!canGoBack} onClick={onBack} className="text-2xl h-10 w-13 flex justify-center items-center rounded-md transition-all duration-200 hover:bg-[rgb(50,50,50)] disabled:opacity-40"><FaArrowLeft size={20} /></button>
-                    <button disabled={!canGoForward} onClick={onForward} className="text-2xl h-10 w-13 flex justify-center items-center rounded-md transition-all duration-200 hover:bg-[rgb(50,50,50)] disabled:opacity-40"><FaArrowRight size={20} /></button>
+                    <button onClick={onBack} className="text-2xl h-10 w-13 flex justify-center items-center rounded-md transition-all duration-200 hover:bg-[rgb(50,50,50)] disabled:opacity-40"><FaArrowLeft size={20} /></button>
+                    <button onClick={onForward} className="text-2xl h-10 w-13 flex justify-center items-center rounded-md transition-all duration-200 hover:bg-[rgb(50,50,50)] disabled:opacity-40"><FaArrowRight size={20} /></button>
                     <button className="text-2xl  h-10 w-13 flex justify-center items-center hover:bg-[rgb(50,50,50)] transition-all duration-200 rounded-md"><FaArrowUp size={20} /></button>
                     <button className="text-2xl  h-10 w-13 flex justify-center items-center hover:bg-[rgb(50,50,50)] transition-all duration-200 rounded-md"><IoReload size={20} /></button>
                 </div>

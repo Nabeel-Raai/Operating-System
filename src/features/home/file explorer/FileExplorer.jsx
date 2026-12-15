@@ -6,11 +6,12 @@ import AsideFileExplorer from './AsideFileExplorer.jsx';
 import ArticleFileExplorer from './ArticleFileExplorer.jsx';
 import NavFileExplorer from './NavFileExplorer.jsx';
 
-function FileExplorer() {
-  const [isMaximized, setIsMaximized] = useState(false);
+function FileExplorer({ wallpaper }) {
+  const [isMaximized, setIsMaximized] = useState(true);
   const [section, setSection] = useState('drives');
   const [history, setHistory] = useState(['drives']);
   const [historyIndex, setHistoryIndex] = useState(0);
+
 
   const openSection = (nextSection) => {
     const nextHistory = [...history.slice(0, historyIndex + 1), nextSection];
@@ -35,14 +36,12 @@ function FileExplorer() {
   
   return (
     <div className="fixed inset-0 z-50">
-      <div className="absolute inset-0"><Home /></div>
+      <div className="absolute inset-0"><Home wallpaper={wallpaper} /></div>
 
         <main className={`${isMaximized ? "absolute inset-0 h-screen w-screen" : "absolute left-1/2 top-1/2 h-[84vh] w-[88vw] -translate-x-1/2 -translate-y-1/2 rounded-lg border border-white/20 shadow-2xl"} overflow-hidden bg-zinc-500`}>
             <HeaderFileExplorer
               isMaximized={isMaximized}
               onToggleMaximize={() => setIsMaximized((maximized) => !maximized)}
-              canGoBack={historyIndex > 0}
-              canGoForward={historyIndex < history.length - 1}
               onBack={goBack}
               onForward={goForward}
             />

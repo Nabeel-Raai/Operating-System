@@ -25,17 +25,22 @@ const recentFiles = [
 
 function Windows() {
   const navigate = useNavigate();
+
   const [search, setSearch] = useState("");
   const normalizedSearch = search.trim().toLowerCase();
+
   const filteredApps = pinnedApps.filter((app) =>
     app.name.toLowerCase().includes(normalizedSearch),
   );
+
   const filteredRecentFiles = recentFiles.filter((file) =>
     file.toLowerCase().includes(normalizedSearch),
   );
+
   const handlePowerClick = () => {
     setTimeout(() => navigate("/power"), 1000);
   };
+
 
   return (
     <article className="fixed bottom-14 left-1/2 z-50 flex h-[min(90vh,46rem)] w-[min(90vw,48rem)] -translate-x-1/2 gap-2 text-white lg:w-auto">
@@ -122,7 +127,7 @@ function Windows() {
         <p className="text-sm text-white/60">Setup needed</p>
 
         <div className="mt-8 flex w-full flex-col gap-5">
-          <div className="flex items-center gap-4 text-sm"><FaRegMessage aria-hidden="true" className="text-lg text-white/75" />Messages</div>
+          <div className="flex items-center gap-4 text-sm"><FaRegMessage  className="text-lg text-white/75" />Messages</div>
           <div className="flex items-center gap-4 text-sm"><FaPhone className="text-lg text-white/75" />Calls</div>
           <div className="flex items-center gap-4 text-sm"><FaArrowUpFromBracket className="text-lg text-white/75" />Send file</div>
         </div>
@@ -131,8 +136,8 @@ function Windows() {
         <p className="mt-7 text-sm font-medium">Select device</p>
 
         <div className="mt-3 flex w-full gap-1.5">
-          <button className="flex-1 rounded-md bg-white/10 px-2 py-2 text-xs transition-colors hover:bg-white/15" type="button">Android™</button>
-          <button className="flex-1 rounded-md bg-white/10 px-2 py-2 text-xs transition-colors hover:bg-white/15" type="button">iPhone®</button>
+          <button className="flex-1 rounded-md bg-white/10 px-2 py-2 text-xs transition-colors hover:bg-white/15" >Android™</button>
+          <button className="flex-1 rounded-md bg-white/10 px-2 py-2 text-xs transition-colors hover:bg-white/15" >iPhone®</button>
         </div>
 
         <button className="mt-auto rounded-lg px-3 py-1 text-white/75 hover:bg-white/10">•••</button>

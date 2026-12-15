@@ -4,9 +4,7 @@ import { useNavigate } from "react-router"
 
 function Power() {
   const [isOn, setIsOn] = useState(false)
-
   const navigate = useNavigate()
-
   const color = isOn ? "text-green-500" : "text-red-950"
   const shadow = isOn ? "shadow-[0_0_90px_rgba(0,255,0,0.5)] shadow-green-500" : "shadow-[0_0_90px_rgba(255,0,0,0.5)] shadow-red-950"
 
