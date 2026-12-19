@@ -1,6 +1,16 @@
 import { useState } from "react";
 import { FaChevronDown, FaLock } from "react-icons/fa";
-import {FaChrome,FaComputer,FaFileLines,FaFloppyDisk,FaFolderOpen,FaImage,FaMusic,FaRegFloppyDisk,FaVideo,} from "react-icons/fa6";
+import {
+  FaChrome,
+  FaComputer,
+  FaFileLines,
+  FaFloppyDisk,
+  FaFolderOpen,
+  FaImage,
+  FaMusic,
+  FaRegFloppyDisk,
+  FaVideo,
+} from "react-icons/fa6";
 
 const songs = [
   { title: "Candy Shop", file: "Candy-Shop.mp3", src: "/Candy-Shop.mp3" },
@@ -18,22 +28,20 @@ function ArticleFileExplorer({ section = "drives", onSelectSection }) {
   const [musicPlayerMaximized, setMusicPlayerMaximized] = useState(true);
   const [musicPlayerMinimized, setMusicPlayerMinimized] = useState(false);
   const [selectedSong, setSelectedSong] = useState(songs[0]);
+
   if (section == "home") {
     return (
       <article className="h-full min-w-0 flex-1 overflow-auto bg-[#191919] text-white p-4">
         <h2 className="mb-3 flex h-9 items-center rounded-md px-1 text-[17px] font-normal">
           Pinned
         </h2>
+
         <div className="mb-5 flex flex-wrap gap-3 px-4">
-          <button
-            type="button"
-            className="flex w-40 items-center gap-3 rounded-md border border-white/10 bg-white/5 p-3 text-left hover:bg-white/10"
-          >
+          <button className="flex w-40 items-center gap-3 rounded-md border border-white/10 bg-white/5 p-3 text-left hover:bg-white/10">
             <FaComputer className="text-2xl text-sky-400" />
             <span>This PC</span>
           </button>
           <button
-            type="button"
             onClick={() =>
               window.open(
                 "https://www.google.com",
@@ -46,10 +54,8 @@ function ArticleFileExplorer({ section = "drives", onSelectSection }) {
             <FaChrome className="text-2xl text-green-500" />
             <span>Chrome</span>
           </button>
-          <button
-            type="button"
-            className="flex w-40 items-center gap-3 rounded-md border border-white/10 bg-white/5 p-3 text-left hover:bg-white/10"
-          >
+
+          <button className="flex w-40 items-center gap-3 rounded-md border border-white/10 bg-white/5 p-3 text-left hover:bg-white/10">
             <FaFolderOpen className="text-2xl text-yellow-400" />
             <span>File Explorer</span>
           </button>
@@ -211,7 +217,6 @@ function ArticleFileExplorer({ section = "drives", onSelectSection }) {
         </div>
       </article>
     );
-    
   } else if (section == "desktop") {
     return (
       <article className="h-full min-w-0 flex-1 overflow-auto bg-[#191919] p-4 text-white">
@@ -407,9 +412,7 @@ function ArticleFileExplorer({ section = "drives", onSelectSection }) {
               <span>{selectedVideo.name}</span>
               <div className="flex h-full">
                 <button
-                  type="button"
                   onClick={() => setVideoMinimized(true)}
-                  aria-label="Minimize video player"
                   className="w-12 hover:bg-white/10"
                 >
                   −
@@ -420,7 +423,6 @@ function ArticleFileExplorer({ section = "drives", onSelectSection }) {
                     setVideoMinimized(false);
                     setVideoMaximized(!videoMaximized);
                   }}
-                  aria-label="Toggle video player size"
                   className="w-12 hover:bg-white/10"
                 >
                   □
@@ -439,7 +441,6 @@ function ArticleFileExplorer({ section = "drives", onSelectSection }) {
                 onClick={() => setVideoMinimized(false)}
                 className="flex-1"
               >
-                {" "}
                 {selectedVideo.name}
               </button>
             ) : (
