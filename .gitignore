@@ -30,3 +30,4 @@ build/
 .env
 env.local
 .vite/
+*.mkv
